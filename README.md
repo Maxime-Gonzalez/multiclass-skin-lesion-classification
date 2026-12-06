@@ -43,10 +43,6 @@ A GPU is used if available, otherwise the CPU (a few seconds per image for ViT-B
 
 ## 2. Run the frontend
 
-**Option A: simplest.** The folder `frontend/dist` is already built, and the backend serves it. Open <http://localhost:8000>.
-
-**Option B: development mode** (needs Node.js 18+):
-
 ```bash
 cd frontend
 npm install
@@ -76,10 +72,6 @@ npm run dev
 | `POST /api/predict` | form fields `file`, `model` (`resnet50`, `efficientnet_b0`, `vit_b_16`), optional `target_class` (class to explain) |
 
 Interactive docs: <http://localhost:8000/docs>.
-
-## Grad-CAM details
-
-The heatmap is `ReLU(Σ αₖ Aᵏ)`, where `Aᵏ` are the feature maps of the last convolutional stage and `αₖ` are the spatial means of the gradients of the class score. Layers used: ResNet50 `layer4[-1]`, EfficientNet-B0 `features[-1]`, ViT-B/16 the tokens before the last attention block (`encoder.layers[-1].ln_1`, class token removed, reshaped to 14×14). Click a class in the probability list to explain that class instead of the predicted one.
 
 ## Limitations
 
