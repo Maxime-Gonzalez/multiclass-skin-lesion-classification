@@ -31,6 +31,8 @@ skin-lesion-app/
 
 ## 1. Run the backend
 
+First, ```backend/models/<model>/best.pt``` must be added, if not aready present
+
 ```bash
 cd backend
 python3 -m venv .venv
